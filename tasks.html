@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Planner - Tasks</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <span class="logo-icon">📚</span>
+            <h2>StudyPlanner</h2>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">
+                <span class="nav-icon">🏠</span> Dashboard
+            </a></li>
+            <li><a href="subjects.html">
+                <span class="nav-icon">📖</span> Subjects
+            </a></li>
+            <li><a href="tasks.html" class="active">
+                <span class="nav-icon">✅</span> Tasks
+            </a></li>
+            <li><a href="progress.html">
+                <span class="nav-icon">📊</span> Progress
+            </a></li>
+        </ul>
+        <div class="sidebar-footer">
+            <button class="theme-toggle" id="themeToggle" title="Toggle Dark Mode">
+                <span id="themeIcon">🌙</span>
+                <span id="themeText">Dark Mode</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Header -->
+    <header class="mobile-header">
+        <button class="menu-btn" id="menuBtn">☰</button>
+        <h2>📚 StudyPlanner</h2>
+        <button class="theme-toggle-mobile" id="themeToggleMobile">🌙</button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="page-header">
+            <div>
+                <h1>Tasks</h1>
+                <p>Manage your study tasks and topics</p>
+            </div>
+            <button class="btn btn-primary" id="showAddTaskForm">
+                <span>+</span> Add Task
+            </button>
+        </div>
+
+        <!-- Add Task Form -->
+        <div class="card" id="addTaskFormCard" style="display: none;">
+            <h2>Add New Task</h2>
+            <form id="taskForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="taskTitle">Task / Topic Name *</label>
+                        <input type="text" id="taskTitle" placeholder="e.g., Learn Promises" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="taskSubject">Subject *</label>
+                        <select id="taskSubject" required>
+                            <option value="">Select Subject</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="taskDate">Study Date *</label>
+                        <input type="date" id="taskDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="taskPriority">Priority *</label>
+                        <select id="taskPriority" required>
+                            <option value="">Select Priority</option>
+                            <option value="High">High</option>
+                            <option value="Medium">Medium</option>
+                            <option value="Low">Low</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelTask">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Add Task</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Filters and Search -->
+        <div class="card filters-card">
+            <div class="filters-row">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="🔍 Search tasks...">
+                </div>
+                <div class="filter-group">
+                    <select id="filterSubject">
+                        <option value="all">All Subjects</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <select id="filterStatus">
+                        <option value="all">All Status</option>
+                        <option value="completed">Completed</option>
+                        <option value="pending">Pending</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <select id="filterPriority">
+                        <option value="all">All Priorities</option>
+                        <option value="High">High</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Low">Low</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <select id="sortTasks">
+                        <option value="date-desc">Date (Newest)</option>
+                        <option value="date-asc">Date (Oldest)</option>
+                        <option value="name-asc">Name (A-Z)</option>
+                        <option value="name-desc">Name (Z-A)</option>
+                        <option value="priority">Priority (High first)</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Task Count -->
+        <div class="task-count" id="taskCount">
+            Showing 0 tasks
+        </div>
+
+        <!-- Tasks List -->
+        <div class="tasks-list" id="tasksList">
+            <p class="empty-message">No tasks found. Add your first task!</p>
+        </div>
+    </main>
+
+    <script src="js/tasks.js"></script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Planner - Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <span class="logo-icon">📚</span>
+            <h2>StudyPlanner</h2>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html" class="active">
+                <span class="nav-icon">🏠</span> Dashboard
+            </a></li>
+            <li><a href="subjects.html">
+                <span class="nav-icon">📖</span> Subjects
+            </a></li>
+            <li><a href="tasks.html">
+                <span class="nav-icon">✅</span> Tasks
+            </a></li>
+            <li><a href="progress.html">
+                <span class="nav-icon">📊</span> Progress
+            </a></li>
+        </ul>
+        <div class="sidebar-footer">
+            <button class="theme-toggle" id="themeToggle" title="Toggle Dark Mode">
+                <span id="themeIcon">🌙</span>
+                <span id="themeText">Dark Mode</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Header -->
+    <header class="mobile-header">
+        <button class="menu-btn" id="menuBtn">☰</button>
+        <h2>📚 StudyPlanner</h2>
+        <button class="theme-toggle-mobile" id="themeToggleMobile">🌙</button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="page-header">
+            <div>
+                <h1>Dashboard</h1>
+                <p class="welcome-msg" id="welcomeMsg">Welcome back, Student! Here's your study overview.</p>
+            </div>
+            <button class="btn btn-primary" id="quickAddTask">
+                <span>+</span> Add Task
+            </button>
+        </div>
+
+        <!-- Statistics Cards -->
+        <div class="stats-grid">
+            <div class="stat-card stat-total">
+                <div class="stat-icon">📋</div>
+                <div class="stat-info">
+                    <h3 id="totalTasks">0</h3>
+                    <p>Total Tasks</p>
+                </div>
+            </div>
+            <div class="stat-card stat-completed">
+                <div class="stat-icon">✅</div>
+                <div class="stat-info">
+                    <h3 id="completedTasks">0</h3>
+                    <p>Completed</p>
+                </div>
+            </div>
+            <div class="stat-card stat-pending">
+                <div class="stat-icon">⏳</div>
+                <div class="stat-info">
+                    <h3 id="pendingTasks">0</h3>
+                    <p>Pending</p>
+                </div>
+            </div>
+            <div class="stat-card stat-progress">
+                <div class="stat-icon">📈</div>
+                <div class="stat-info">
+                    <h3 id="overallProgress">0%</h3>
+                    <p>Progress</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Overall Progress Bar -->
+        <div class="card progress-overview">
+            <h2>Overall Progress</h2>
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="overallProgressBar" style="width: 0%"></div>
+            </div>
+            <p class="progress-text" id="progressText">0 of 0 tasks completed</p>
+        </div>
+
+        <!-- Two Column Layout -->
+        <div class="two-columns">
+            <!-- Today's Tasks -->
+            <div class="card">
+                <h2>📅 Today's Tasks</h2>
+                <div id="todayTasks" class="task-list-mini">
+                    <p class="empty-message">No tasks scheduled for today.</p>
+                </div>
+            </div>
+
+            <!-- Recent Tasks -->
+            <div class="card">
+                <h2>🕐 Recent Tasks</h2>
+                <div id="recentTasks" class="task-list-mini">
+                    <p class="empty-message">No recent tasks.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Subject Progress Summary -->
+        <div class="card">
+            <h2>📖 Subject Progress</h2>
+            <div id="subjectProgressList" class="subject-progress-list">
+                <p class="empty-message">No subjects added yet.</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Quick Add Task Modal -->
+    <div class="modal-overlay" id="taskModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Add New Task</h2>
+                <button class="modal-close" id="closeModal">&times;</button>
+            </div>
+            <form id="quickTaskForm">
+                <div class="form-group">
+                    <label for="taskTitle">Task / Topic Name *</label>
+                    <input type="text" id="taskTitle" placeholder="e.g., Learn JavaScript Promises" required>
+                </div>
+                <div class="form-group">
+                    <label for="taskSubject">Subject *</label>
+                    <select id="taskSubject" required>
+                        <option value="">Select Subject</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="taskDate">Study Date *</label>
+                    <input type="date" id="taskDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="taskPriority">Priority *</label>
+                    <select id="taskPriority" required>
+                        <option value="">Select Priority</option>
+                        <option value="High">High</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Low">Low</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelModal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Add Task</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

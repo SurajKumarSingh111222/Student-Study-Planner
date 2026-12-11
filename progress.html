@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Planner - Progress</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chart.js CDN for drawing charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <span class="logo-icon">📚</span>
+            <h2>StudyPlanner</h2>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">
+                <span class="nav-icon">🏠</span> Dashboard
+            </a></li>
+            <li><a href="subjects.html">
+                <span class="nav-icon">📖</span> Subjects
+            </a></li>
+            <li><a href="tasks.html">
+                <span class="nav-icon">✅</span> Tasks
+            </a></li>
+            <li><a href="progress.html" class="active">
+                <span class="nav-icon">📊</span> Progress
+            </a></li>
+        </ul>
+        <div class="sidebar-footer">
+            <button class="theme-toggle" id="themeToggle" title="Toggle Dark Mode">
+                <span id="themeIcon">🌙</span>
+                <span id="themeText">Dark Mode</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Header -->
+    <header class="mobile-header">
+        <button class="menu-btn" id="menuBtn">☰</button>
+        <h2>📚 StudyPlanner</h2>
+        <button class="theme-toggle-mobile" id="themeToggleMobile">🌙</button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="page-header">
+            <div>
+                <h1>Progress</h1>
+                <p>Track your study progress and performance</p>
+            </div>
+        </div>
+
+        <!-- Overall Stats -->
+        <div class="stats-grid">
+            <div class="stat-card stat-total">
+                <div class="stat-icon">📋</div>
+                <div class="stat-info">
+                    <h3 id="totalTasks">0</h3>
+                    <p>Total Tasks</p>
+                </div>
+            </div>
+            <div class="stat-card stat-completed">
+                <div class="stat-icon">✅</div>
+                <div class="stat-info">
+                    <h3 id="completedTasks">0</h3>
+                    <p>Completed</p>
+                </div>
+            </div>
+            <div class="stat-card stat-pending">
+                <div class="stat-icon">⏳</div>
+                <div class="stat-info">
+                    <h3 id="pendingTasks">0</h3>
+                    <p>Pending</p>
+                </div>
+            </div>
+            <div class="stat-card stat-subjects">
+                <div class="stat-icon">📖</div>
+                <div class="stat-info">
+                    <h3 id="totalSubjects">0</h3>
+                    <p>Subjects</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Overall Progress -->
+        <div class="card">
+            <h2>📈 Overall Study Progress</h2>
+            <div class="big-progress-container">
+                <div class="big-progress-circle" id="bigProgressCircle">
+                    <span id="bigProgressPercent">0%</span>
+                </div>
+                <div class="big-progress-info">
+                    <p id="progressSummary">You haven't started yet. Add some tasks to begin!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts -->
+        <div class="two-columns">
+            <div class="card chart-card">
+                <h2>📊 Completed vs Pending</h2>
+                <div class="chart-container">
+                    <canvas id="completionChart"></canvas>
+                </div>
+            </div>
+            <div class="card chart-card">
+                <h2>📊 Tasks by Priority</h2>
+                <div class="chart-container">
+                    <canvas id="priorityChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Subject-wise Progress Chart -->
+        <div class="card chart-card">
+            <h2>📊 Subject-wise Task Distribution</h2>
+            <div class="chart-container chart-container-wide">
+                <canvas id="subjectChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Subject-wise Progress Bars -->
+        <div class="card">
+            <h2>📖 Subject-wise Progress</h2>
+            <div id="subjectProgressBars" class="subject-progress-list">
+                <p class="empty-message">No subjects to show progress for.</p>
+            </div>
+        </div>
+
+        <!-- Study Statistics -->
+        <div class="card">
+            <h2>📋 Study Statistics</h2>
+            <div class="statistics-grid" id="statisticsGrid">
+                <div class="stat-item">
+                    <span class="stat-label">Most Active Subject</span>
+                    <span class="stat-value" id="mostActiveSubject">-</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Highest Completion</span>
+                    <span class="stat-value" id="highestCompletion">-</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">High Priority Tasks</span>
+                    <span class="stat-value" id="highPriorityCount">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Tasks Due Today</span>
+                    <span class="stat-value" id="dueTodayCount">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Overdue Tasks</span>
+                    <span class="stat-value" id="overdueCount">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Completion Rate</span>
+                    <span class="stat-value" id="completionRate">0%</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/progress.js"></script>
+</body>
+</html>

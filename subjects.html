@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Planner - Subjects</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <span class="logo-icon">📚</span>
+            <h2>StudyPlanner</h2>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">
+                <span class="nav-icon">🏠</span> Dashboard
+            </a></li>
+            <li><a href="subjects.html" class="active">
+                <span class="nav-icon">📖</span> Subjects
+            </a></li>
+            <li><a href="tasks.html">
+                <span class="nav-icon">✅</span> Tasks
+            </a></li>
+            <li><a href="progress.html">
+                <span class="nav-icon">📊</span> Progress
+            </a></li>
+        </ul>
+        <div class="sidebar-footer">
+            <button class="theme-toggle" id="themeToggle" title="Toggle Dark Mode">
+                <span id="themeIcon">🌙</span>
+                <span id="themeText">Dark Mode</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Header -->
+    <header class="mobile-header">
+        <button class="menu-btn" id="menuBtn">☰</button>
+        <h2>📚 StudyPlanner</h2>
+        <button class="theme-toggle-mobile" id="themeToggleMobile">🌙</button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="page-header">
+            <div>
+                <h1>Subjects</h1>
+                <p>Manage your study subjects</p>
+            </div>
+            <button class="btn btn-primary" id="addSubjectBtn">
+                <span>+</span> Add Subject
+            </button>
+        </div>
+
+        <!-- Add Subject Form (hidden by default) -->
+        <div class="card add-subject-form" id="addSubjectForm" style="display: none;">
+            <h2>Add New Subject</h2>
+            <form id="subjectForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="subjectName">Subject Name *</label>
+                        <input type="text" id="subjectName" placeholder="e.g., JavaScript" required>
+                    </div>
+                    <div class="form-actions-inline">
+                        <button type="submit" class="btn btn-primary">Add Subject</button>
+                        <button type="button" class="btn btn-secondary" id="cancelSubject">Cancel</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- Subjects Grid -->
+        <div class="subjects-grid" id="subjectsGrid">
+            <p class="empty-message">No subjects added yet. Click "Add Subject" to get started!</p>
+        </div>
+    </main>
+
+    <script src="js/subjects.js"></script>
+</body>
+</html>
